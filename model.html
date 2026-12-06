@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the Model Works | Social Assistance Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>How the model works</h1>
+<p>Each indicator starts at 50. Every chosen option adds or subtracts points (a <b>rule</b>: IF an option is chosen, THEN an indicator changes, BECAUSE of the reasoning and sources shown). <b>Interaction rules</b> add extra points when two specific decisions are combined. Scores are capped at 0-100. The tables are generated from the same data the simulator uses. Bracketed numbers like [1,2] point to the <a href="#sources">numbered sources</a>; "Topic 3" means the IS 201 course topic of that number (course material that informed the rule).</p>
+<div class="note"><b>Hypothetical weights.</b> Point values are illustrative judgements set with the rubric below. They are not measured data and do not predict real outcomes.</div>
+<p id="tleg"></p>
+<h2>Indicators</h2><div id="ind"></div>
+<h2>Decision rules</h2><div id="rules"></div>
+<h2>Interaction rules</h2><div id="inter"></div>
+
+<h2>Ethical frameworks inside the model</h2>
+<p>Topic 2 gives four lenses for examining a decision. They do not always agree, and "the purpose of an ethical framework is not to replace judgment with a formula". So the simulator does not pick one lens. It calculates all four from the indicator scores and shows them side by side, and tells you when they disagree by 25 points or more.</p>
+<div id="lenses"></div>
+<p>These formulas are our own simplified operationalizations of each lens, not the only way to apply them.</p>
+<h3>Where the lenses disagree, decision by decision</h3>
+<table><tr><th>Decision</th><th>Consequences</th><th>Duties &amp; Rights</th><th>Virtue &amp; Character</th><th>Justice &amp; Fairness</th></tr>
+<tr><td>Eligibility check</td><td>Automation serves more clients sooner; weigh the likelihood and severity of wrong denials (Topic 2's at-risk student example).</td><td>A duty of accountable human oversight; a score is not an individual assessment (Topic 5: Human Oversight).</td><td>A prudent caseworker verifies rather than rubber-stamps, and has the courage to override.</td><td>Who bears the errors: clients with irregular documents or no digital footprint (Topic 5: fairness).</td></tr>
+<tr><td>Payout mode</td><td>E-wallets are faster and auditable; cash reaches more people. Weigh both.</td><td>Help should not depend on owning an account; keep data collection minimal (Topic 3).</td><td>Honesty and care with public funds (ACM: honest and trustworthy), and humility about who is left out (Topic 1: "walk humbly").</td><td>The poorest are least likely to hold accounts or phones.</td></tr>
+<tr><td>Access channel</td><td>A portal clears queues for the many; outreach costs staff time and transport.</td><td>Clients have a claim to reach a public service, whatever the cost.</td><td>"Love mercy": behind every record is a person in crisis (Topic 1).</td><td>Remote, disabled and low-literacy clients bear the exclusion (Topic 6: inclusive design).</td></tr>
+<tr><td>Review &amp; appeal</td><td>Review slows release for others in crisis, but prevents wrongful denials.</td><td>Duties of explanation and answerability: "AI assists. Humans remain accountable" (Topic 5).</td><td>Integrity and independent judgment (SE Code: Judgment) when a score or a supervisor says otherwise.</td><td>Being able to challenge a decision is itself a fairness matter (Topic 5: explainability).</td></tr>
+<tr><td>Data handling</td><td>More data improves targeting and fraud control, but enlarges breach harm.</td><td>DPA transparency, legitimate purpose and proportionality; consent is doubtful for people who need aid (Topic 3).</td><td>Restraint: "do we actually need this information?" (Topic 3: data minimization).</td><td>Wrong inferences from profiles can disadvantage particular groups (Topic 3: profiling; Topic 5: bias).</td></tr>
+<tr><td>Hosting</td><td>Scale and speed against energy use and breach concentration.</td><td>Duty of care against foreseeable harm; security by design (Topic 4).</td><td>Prudence: maintain systems and plan their retirement (Topic 6: Maintenance).</td><td>Offices in poor-connectivity areas bear outages first (Topic 4: availability).</td></tr></table>
+
+<h2>How course concepts shape the rules</h2>
+<table><tr><th>Concept (course topic)</th><th>Where it changes the model</th></tr>
+<tr><td>Ethical frameworks and professional responsibility (Topics 1, 2)</td><td>The four lenses above; the ACM and Software Engineering codes [4,5] support the review and oversight rules.</td></tr>
+<tr><td>Privacy, data and digital rights (Topic 3)</td><td>Data handling rules; DPA principles of transparency, legitimate purpose and proportionality [6]; payout and eligibility privacy effects.</td></tr>
+<tr><td>Cybersecurity (Topic 4)</td><td>Hosting rules and the profiling + cloud interaction; confidentiality, integrity and availability drive the Privacy, Integrity and Timeliness effects.</td></tr>
+<tr><td>AI (Topic 5)</td><td>Automated scoring and no-review rules; the UNESCO principles (oversight, fairness, explainability, sustainability) [8] and NIST AI RMF [9].</td></tr>
+<tr><td>Software development (Topic 6)</td><td>Access and hosting rules: inclusive design, maintenance and technical debt, testing and staged deployment.</td></tr></table>
+
+<h2>How we set the weights</h2>
+<p>This is the procedure behind every number. Topic 2 gives a nine-step ethical decision checklist; the model is built along it: the <b>facts</b> are general social assistance practice, grounded in the DSWD circulars; the <b>stakeholders</b> are on the Home page; the <b>consequences</b> are the six indicators; <b>duties and rights</b>, <b>character</b> and <b>fairness</b> are the lenses; <b>professional codes</b> are cited per rule; the <b>alternatives</b> are the options; and <b>justification</b> is this page.</p>
+<ol><li><b>Direction</b> comes from evidence. An option moves an indicator up or down only where a guideline (such as the DSWD circulars) or a course topic supports that direction (the topic and source are named in each rule).</li>
+<li><b>Size</b> comes from the risk criteria the course itself uses: severity, likelihood and affected users (Topic 6, Testing; Topic 5, Safety: "the greater the potential harm, the stronger the safeguards"), plus how many clients are affected.
+<table><tr><th>Points</th><th>Meaning</th><th>Example</th></tr><tr><td>2 to 5</td><td>Small, indirect or uncertain</td><td>Local servers on Timeliness (-5)</td></tr><tr><td>6 to 10</td><td>Moderate and clearly argued</td><td>E-wallet on Integrity (+8)</td></tr><tr><td>11 to 18</td><td>Severe, likely, or hard to reverse for many clients</td><td>No review on Governance (-14); profiling on Privacy (-18)</td></tr></table></li>
+<li><b>Trade-off check.</b> Every option must carry at least one benefit and one cost, so no choice is simply right or wrong. The simulator's trade-off message shows what you give up.</li></ol>
+<p>Interaction points (4 to 14) are used only where the combined effect is not a simple sum. Because every indicator starts at 50, a score above 50 means "better than a neutral baseline", not "good enough". The simulator shows the working for each score under "Why this score".</p>
+<h3>Worked example: Timeliness under a fully digital setup</h3><p>Setup: automated scoring, e-wallet payout, online portal, no review, full profiling, central cloud.</p><div id="ex" class="fired"></div>
+<div class="todo">TODO for the group: confirm or change each weight, note in a table where members disagreed and how you settled it, and run a sensitivity check (change a weight by 5 points and see whether the ranking of setups changes).</div>
+
+<h2>Reflection prompts</h2>
+<p>The Reflect panel on the Simulator page uses fixed question templates, not generated judgements. It asks (1) a question about the <b>weakest indicator</b>, one template per indicator; (2) a question about the <b>first interaction triggered</b>, or about the strongest indicator if none fired; and (3) a question about the <b>lenses</b>: a disagreement question if the highest and lowest lens differ by 25 points or more, otherwise a question about whether agreement hides a gap in the model. The prompts help you connect the numbers to course concepts and are not graded answers.</p>
+<h2>Assumptions and limitations</h2>
+<ul><li>Effects are additive apart from the listed interactions; real effects overlap.</li><li>Weights are group judgements guided by the course material, not statistics. Other stakeholders could reasonably weight them differently.</li><li>The four lens formulas are simplifications. Topic 5 itself notes that framework associations are "illustrative rather than exclusive".</li><li>Only six decisions are modeled. Staffing, budget and legal changes are held constant, and the model is generic and does not reproduce every rule of any real program, including the DSWD circulars it draws on (such as frequency limits and rates of assistance).</li><li>The privacy and cybercrime laws cited (R.A. 10173 and 10175) are Philippine; other countries have comparable laws, so check which apply to the program you have in mind.</li><li>The course topics are teaching summaries; the primary sources they cite (sources 4-11) should be checked against the originals.</li></ul>
+<h2 id="sources">Sources cited</h2><ol id="src"></ol>
+</main><script src="model.js"></script><script>
+const H=a=>a.map(x=>`<th>${x}</th>`).join(''),sg=d=>d?(d>0?'+':'')+d:'0';
+document.getElementById('tleg').innerHTML='<b>Course tags:</b> '+Object.keys(TOPIC).map(k=>`${k} = ${TOPIC[k].split(': ')[1]}`).join('; ')+'. Each rule carries the course concepts it applies.';
+document.getElementById('ind').innerHTML='<table><tr><th>Indicator</th><th>Interpretation</th></tr>'+IND.map(i=>`<tr><td>${i.n}</td><td>${i.d}</td></tr>`).join('')+'</table>';
+document.getElementById('rules').innerHTML=VARS.map(v=>`<h3>${v.name}</h3><table><tr>${H(['Option',...IND.map(i=>i.n.split(' ')[0]),'Because'])}</tr>${v.o.map(o=>`<tr><td>${o.l}</td>${o.fx.map(d=>`<td>${sg(d)}</td>`).join('')}<td>${o.why} ${o.c?`<b>[${o.c}]</b>`:''}<div class="tags">${chips(o.g)}</div></td></tr>`).join('')}</table>`).join('');
+const nm=(id,o)=>{const v=VARS.find(x=>x.id===id);return v.name+' = '+v.o.find(x=>x.id===o).l.split(':')[0]};
+document.getElementById('inter').innerHTML=`<table><tr>${H(['IF both','THEN extra points','Justification'])}</tr>${INTER.map(r=>`<tr><td>${nm(...r.a)}<br>AND ${nm(...r.b)}</td><td>${IND.map((i,n)=>r.fx[n]?i.n.split(' ')[0]+' '+sg(r.fx[n]):'').filter(Boolean).join(', ')}</td><td>${r.why} ${r.c?`<b>[${r.c}]</b>`:''}<div class="tags">${chips(r.g)}</div></td></tr>`).join('')}</table>`;
+document.getElementById('lenses').innerHTML='<table><tr><th>Lens (Topic 2)</th><th>Question</th><th>How the simulator calculates it</th></tr>'+LENSES.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.q}</td><td>${x.how}</td></tr>`).join('')+'</table>';
+const R=calc({elig:'auto',pay:'wallet',acc:'portal',rev:'none',data:'prof',host:'cloud'});
+document.getElementById('ex').innerHTML='Start 50'+R.parts.time.map(p=>`<br>${p[0]} ${sg(p[1])}`).join('')+`<br><b>Total ${R.sc.time}</b> (capped between 0 and 100)`;
+document.getElementById('src').innerHTML=SRC.map(x=>`<li>${lk(x)}</li>`).join('');
+</script></body></html>
